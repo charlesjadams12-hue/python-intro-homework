@@ -131,8 +131,6 @@ def compare_countries(country1, country2):
     population1 = country1["population"]
     population2 = country2["population"]
 
-    difference = abs(population1 - population2)
-
     print(f"Name       | {country1["name"]}       | {country2["name"]}")
     print(f"Capital    | {country1["capital"]}    | {country2["capital"]}")
     print(f"Region     | {country1["region"]}     | {country2["region"]}")
@@ -142,9 +140,11 @@ def compare_countries(country1, country2):
         print("Cannot compare populations because data is missing")
 
     elif population1 > population2:
+        difference = abs(population1 - population2)
         print(f'{country1["name"]} has {difference:,} more people.')
 
     elif population2 > population1:
+        difference = abs(population1 - population2)
         print(f'{country2["name"]} has {difference:,} more poeple.')
 
     else:
@@ -166,33 +166,69 @@ def show_menu():
     print("4. Compare two countries")
     print("5. Quit")
 
-    choice = input("Choose an option (1-3): ")
+    choice = input("Choose an option (1-5): ")
     return choice
 
+def main():
+    api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
 
-api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
+    if not api_key:
+        print("Error: API key not found.")
+        raise SystemExit(1)
 
-if not api_key:
-    print("Error: API key not found.")
-    raise SystemExit(1)
+    url = "https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population"
 
-url = "https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population"
+    countries = fetch_countries(url, api_key)
 
+    clean_countries = parse_countries(countries)
 
-countries = fetch_countries(url, api_key)
+    print("Total countries fetched:", len(countries))
+    print(f"Total countries processed: {len(clean_countries)}")
 
-clean_countries = parse_countries(countries) 
+    while True:
+        choice = show_menu()
 
-print("Total countries fetched:", len(countries))
-print(f"Total countries processed: {len(clean_countries)}")
+        if choice == "1":
+            target = input("Search: ").strip()
+            matching_countries = search(clean_countries, target)
 
-first_name = input("Enter the first country: ").strip()
-second_name = input("Enter the second country: ").strip()
+            if not matching_countries:
+                print("No matching countries found.")
+            else:
+                for country in matching_countries:
+                    print(display_countries(matching_countries))
 
-country1 = find_country(clean_countries, first_name)
-country2 = find_country(clean_countries, second_name)
+        elif choice == "2":
+            target = input("Enter a region: ").strip()
+            matching_regions = filter_region(clean_countries, target)
 
-if country1 is None or country2 is None:
-    print("One or both countries could not be found.")
-else:
-    compare_countries(country1, country2)
+            if not matching_regions:
+                print("No countries found in that region.")
+            else:
+                for country in matching_regions:
+                    print(display_countries(matching_regions))
+
+        elif choice == "3":
+            display_countries(clean_countries)
+
+        elif choice == "4": 
+            first_name = input("Enter the first country: ").strip()
+            second_name = input("Enter the second country: ").strip()
+
+            country1 = find_country(clean_countries, first_name)
+            country2 = find_country(clean_countries, second_name)
+
+            if country1 is None or country2 is None:
+                print("One or both countries could not be found.")
+            else:
+                compare_countries(country1, country2)
+
+        elif choice == "5": 
+            print("Goodbye!")
+            break
+
+        else:
+            print("Invalid option. Please choose 1, 2, 3, 4, 5.")
+
+if __name__ == "__main__":
+    main()
