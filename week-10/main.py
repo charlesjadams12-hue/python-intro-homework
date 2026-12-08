@@ -61,7 +61,7 @@ def parse_countries(countries):
         capitals = item.get("capitals") or []
 
         if capitals: 
-            capital = capitals[0].get("name", "N/A")
+            capital = capitals[0].get("name") or "N/A"
         else: 
             capital = "N/A"
 
@@ -77,7 +77,38 @@ def parse_countries(countries):
         clean_countries.append(country)
 
     return clean_countries
-        
+
+def search(countries, target):
+    matching_countries = []
+
+    target = target.strip().lower()
+   
+
+    for country in countries:
+        if target in country["name"].lower():
+            matching_countries.append(country)
+
+    return matching_countries
+
+def filter_region(countries, target):
+    matching_regions = []
+
+    for country in countries:
+        if target.lower() == country["region"].lower():
+            matching_regions.append(country)
+
+    sorted_regions = sorted(
+            matching_regions,
+            key=lambda country: (
+                country["population"]
+                if country["population"] is not None
+                else -1
+            ),
+            reverse=True
+        )
+
+    return sorted_regions
+
 api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
 
 if not api_key:
