@@ -145,7 +145,7 @@ def compare_countries(country1, country2):
 
     elif population2 > population1:
         difference = abs(population1 - population2)
-        print(f'{country2["name"]} has {difference:,} more poeple.')
+        print(f'{country2["name"]} has {difference:,} more people.')
 
     else:
         print("Both countries have the same population")
@@ -192,20 +192,26 @@ def main():
             target = input("Search: ").strip()
             matching_countries = search(clean_countries, target)
 
+            if not target:
+                print("Please enter a country name")
+                continue
+
             if not matching_countries:
                 print("No matching countries found.")
             else:
-                for country in matching_countries:
                     print(display_countries(matching_countries))
 
         elif choice == "2":
             target = input("Enter a region: ").strip()
             matching_regions = filter_region(clean_countries, target)
 
+            if not target:
+                print("Please enter a region")
+                continue
+
             if not matching_regions:
                 print("No countries found in that region.")
             else:
-                for country in matching_regions:
                     print(display_countries(matching_regions))
 
         elif choice == "3":
