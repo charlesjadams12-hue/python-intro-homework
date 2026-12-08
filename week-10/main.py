@@ -109,6 +109,24 @@ def filter_region(countries, target):
 
     return sorted_regions
 
+def display_countries(countries):
+    if not countries:
+        print("No countries to display.")
+        return
+
+    print("\nCountry | Capital | Region | Population")
+
+    for country in countries:
+        population = country["population"]
+
+        if population is None:
+            population_display = "N/A"
+        else:
+            population_display = f"{population:,}"
+
+        print(f"{country["name"]} | {country["capital"]} | {country["region"]} | {population_display}")
+    
+
 api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
 
 if not api_key:
@@ -124,3 +142,4 @@ clean_countries = parse_countries(countries)
 
 print("Total countries fetched:", len(countries))
 print(f"Total countries processed: {len(clean_countries)}")
+
