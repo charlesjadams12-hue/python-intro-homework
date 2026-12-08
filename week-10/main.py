@@ -133,6 +133,11 @@ def compare_countries(country1, country2):
 
     difference = abs(population1 - population2)
 
+    print(f"Name       | {country1["name"]}       | {country2["name"]}")
+    print(f"Capital    | {country1["capital"]}    | {country2["capital"]}")
+    print(f"Region     | {country1["region"]}     | {country2["region"]}")
+    print(f"Population | {country1["population"]} | {country2["population"]}")
+
     if population1 is None or population2 is None:
         print("Cannot compare populations because data is missing")
 
@@ -146,8 +151,6 @@ def compare_countries(country1, country2):
         print("Both countries have the same population")
 
 
-
-
 def find_country(countries, target):
     for country in countries:
         if country["name"].lower() == target.strip().lower():
@@ -155,6 +158,16 @@ def find_country(countries, target):
 
     return None
 
+def show_menu():
+    print("\n=== Country Explorer ===")
+    print("1. Search by name")
+    print("2. Filter by region")
+    print("3. Display all countries")
+    print("4. Compare two countries")
+    print("5. Quit")
+
+    choice = input("Choose an option (1-3): ")
+    return choice
 
 
 api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
