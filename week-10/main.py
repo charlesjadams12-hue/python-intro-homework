@@ -125,7 +125,37 @@ def display_countries(countries):
             population_display = f"{population:,}"
 
         print(f"{country["name"]} | {country["capital"]} | {country["region"]} | {population_display}")
+
+def compare_countries(country1, country2):
     
+    population1 = country1["population"]
+    population2 = country2["population"]
+
+    difference = abs(population1 - population2)
+
+    if population1 is None or population2 is None:
+        print("Cannot compare populations because data is missing")
+
+    elif population1 > population2:
+        print(f'{country1["name"]} has {difference:,} more people.')
+
+    elif population2 > population1:
+        print(f'{country2["name"]} has {difference:,} more poeple.')
+
+    else:
+        print("Both countries have the same population")
+
+
+
+
+def find_country(countries, target):
+    for country in countries:
+        if country["name"].lower() == target.strip().lower():
+            return country
+
+    return None
+
+
 
 api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
 
@@ -143,3 +173,13 @@ clean_countries = parse_countries(countries)
 print("Total countries fetched:", len(countries))
 print(f"Total countries processed: {len(clean_countries)}")
 
+first_name = input("Enter the first country: ").strip()
+second_name = input("Enter the second country: ").strip()
+
+country1 = find_country(clean_countries, first_name)
+country2 = find_country(clean_countries, second_name)
+
+if country1 is None or country2 is None:
+    print("One or both countries could not be found.")
+else:
+    compare_countries(country1, country2)
